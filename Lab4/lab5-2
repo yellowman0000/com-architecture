@@ -1,0 +1,27 @@
+# Title: Lab 5 Task 2
+# Author: Peerawat Pojlertarun 6788091
+# Date: 27 Oct 2025
+# Description: integer divisions and show the value of LO and HI registers. 
+# Output(In Registers table): a) HI = 0x0000ad9c
+#	     			 LO = 0x00000001
+#	  		      b) HI = 0xffff5264
+#	     			 LO = 0x00000001
+.text
+.globl main
+main:
+    	# divu
+    	li   $t0, 98765
+    	li   $t1, 54321
+    	divu $t0, $t1
+    	mfhi $s0
+    	mflo $s1    
+
+    	# div
+    	li   $t0, -98765
+    	li   $t1, -54321
+    	div $t0, $t1
+    	mfhi $s2
+    	mflo $s3
+
+    	li $v0, 10
+    	syscall
